@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "pathfinding",
+  "version": "${version}",
+  "name": "pathfinding",
+  "description": "",
+  "authors": [],
+  "contact": {},
+  "license": "MIT",
+  "icon": "assets/pathfinding/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-datagen": [
+      "at.gamersi.pathfinding.client.PathfindingDataGenerator"
+    ],
+    "client": [
+      "at.gamersi.pathfinding.client.PathfindingClient"
+    ],
+    "main": [
+      "at.gamersi.pathfinding.Pathfinding"
+    ]
+  },
+  "mixins": [
+    "pathfinding.mixins.json",
+    {
+      "config": "pathfinding.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}
